@@ -122,6 +122,8 @@ async function addressChecks() {
       expect(!bad.length, `${name} calls ${bad.join(', ')}; only ${SITE} is allowed`);
     }
     expect(fs.readFileSync(new URL('0019_tick_cron.sql', migrations), 'utf8').includes(`'${SITE}/api/v1/tick'`), 'the every-minute tick in migration 0019 is missing');
+    // Without the daily prune, the tick's log grows by ~1,440 rows a day forever.
+    expect(fs.existsSync(new URL('0027b_prune_tick_log.sql', migrations)) && fs.readFileSync(new URL('0027b_prune_tick_log.sql', migrations), 'utf8').includes('cron.job_run_details'), 'migration 0027b (daily prune of the tick log) is missing');
   });
 
   // Auto-matching took away choosing a fundi, but the home page and Privacy

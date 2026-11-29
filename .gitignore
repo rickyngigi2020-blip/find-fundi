@@ -8,3 +8,6 @@ temporary screenshots/
 
 # /brag launch video output (large media, regenerated on demand)
 brag-output*/
+
+# Local tool state
+.brud/
